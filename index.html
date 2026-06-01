@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Animal Language Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <section id="hud">
+    <h1>ANIMAL<br>LANGUAGE<br>VISUALIZER</h1>
+
+    <p>
+      Il microfono ascolta l’ambiente e genera una mappa visiva solo quando
+      rileva suoni compatibili con vocalizzazioni di uccelli.
+    </p>
+
+    <button id="micBtn">ATTIVA MICROFONO</button>
+
+    <div id="readout">
+      <div><span>STATO</span><b id="status">IN ATTESA</b></div>
+      <div><span>ENERGIA</span><b id="energy">0.00</b></div>
+      <div><span>FREQUENZA</span><b id="freq">-- Hz</b></div>
+      <div><span>COMPLESSITÀ</span><b id="complexity">0%</b></div>
+      <div><span>IPOTESI</span><b id="meaning">SILENZIO</b></div>
+    </div>
+  </section>
+
+  <section id="legend">
+    <p>
+      Nodi = vocalizzazioni · Linee = somiglianze · Cerchi = propagazione sonora ·
+      Costellazione = struttura emergente del linguaggio animale
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

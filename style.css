@@ -1,0 +1,170 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #020303;
+  color: #f7f3e8;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  left: 28px;
+  top: 26px;
+  z-index: 10;
+  width: 315px;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0 0 22px;
+  font-size: 31px;
+  line-height: 0.92;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: rgba(255, 248, 230, 0.96);
+}
+
+p {
+  color: rgba(255, 248, 230, 0.48);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+button {
+  margin-top: 28px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid rgba(255, 190, 70, 0.55);
+  background: rgba(255, 190, 70, 0.08);
+  color: #ffd45a;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: 0.25s ease;
+}
+
+button:hover {
+  background: rgba(255, 190, 70, 0.16);
+  box-shadow: 0 0 28px rgba(255, 190, 70, 0.18);
+}
+
+button.active {
+  background: rgba(255, 190, 70, 0.2);
+  box-shadow: 0 0 34px rgba(255, 190, 70, 0.2);
+}
+
+#readout {
+  margin-top: 32px;
+  display: grid;
+  gap: 13px;
+}
+
+#readout div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 248, 230, 0.12);
+}
+
+#readout span {
+  color: rgba(255, 248, 230, 0.35);
+  font-size: 11px;
+  letter-spacing: 1.7px;
+}
+
+#readout b {
+  color: #ffd45a;
+  font-size: 13px;
+  letter-spacing: 0.8px;
+}
+
+#legend {
+  position: fixed;
+  left: 28px;
+  bottom: 24px;
+  z-index: 10;
+  max-width: 780px;
+  pointer-events: none;
+}
+
+#legend p {
+  margin: 0;
+  color: rgba(255, 248, 230, 0.42);
+  font-size: 12px;
+  line-height: 1.45;
+  letter-spacing: 0.5px;
+}
+
+/* leggero effetto monitor/scansione */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 5px
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.35;
+}
+
+/* vignetta scura */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 62% 50%,
+    transparent 0%,
+    transparent 42%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+}
+
+@media (max-width: 700px) {
+  #hud {
+    width: 260px;
+    left: 20px;
+    top: 20px;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+
+  p {
+    font-size: 12px;
+  }
+
+  #legend {
+    left: 20px;
+    right: 20px;
+    bottom: 18px;
+  }
+}
